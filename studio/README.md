@@ -4,7 +4,7 @@
 
 ## Language
 
-Use the globe menu to select **English** or **Français**. The language is stored for this browser and studio address. Switching translates the current view, including the tour, chart labels, units and formatted numbers. JSON files keep the same schema. The command-line launchers and diagnostics from external tools retain their original wording. See [Adding a language](../docs/TRANSLATING.md).
+Use the globe menu to select **Français**, **Deutsch**, **English** or **Nederlands**. The language is stored for this browser and studio address. Switching translates the current view, including the tour, chart labels, units and formatted numbers. JSON files keep the same schema. The command-line launchers and diagnostics from external tools retain their original wording. See [Adding a language](../docs/TRANSLATING.md).
 
 ## Guided tour
 

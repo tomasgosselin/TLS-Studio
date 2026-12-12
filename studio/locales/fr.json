@@ -412,6 +412,7 @@
     "target.export": "Exporte le projet. Sur la machine Docker, extrais-le et lance start.cmd ou sh start.sh.",
     "target.first": "Docker Compose v2 · le premier lancement télécharge les images et prépare Keycloak.",
     "target.links": "Toutes les liaisons",
+    "target.native": "Local · Node.js",
     "target.offline": "Démarre la console externe configurée.",
     "target.online": "Console SSO disponible · 100 clients",
     "target.required": "Docker Compose v2 requis sur ce poste.",

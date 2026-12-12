@@ -63,9 +63,28 @@ function makePage(languages,storage=new Map()){
   const adapter=vm.runInNewContext(read('i18n.js')+'\ni18n',context);
   let changes=0;
   adapter.init(languages,()=>changes++);
-  return {doc,select,node,attr,translate:adapter.text,server:adapter.server,changes:()=>changes,
+  return {doc,select,node,attr,translate:adapter.text,server:adapter.server,locale:()=>adapter.locale,changes:()=>changes,
     choose(id){select.value=id;select.onchange();}};
 }
+
+test('switching languages keeps the tour, local target and report in the chosen language',()=>{
+  const packs=loadLanguages(undefined,true);
+  const storage=new Map(),view=makePage(packs,storage);
+  for(const [code,locale] of Object.entries({fr:'fr-BE',de:'de-DE',en:'en-US',nl:'nl-BE'})){
+    const pack=packs[code];
+    assert.ok(pack,code);
+    assert.ok(view.select.options.some(o=>o.value===code&&o.label===pack.name));
+    view.choose(code);
+    assert.equal(view.doc.documentElement.lang,code);
+    assert.equal(view.locale(),locale);
+    assert.equal(view.attr.value,pack.messages['app.language']);
+    for(const key of ['tour.identity.title','target.native','history.load','report.conclusions']){
+      assert.equal(view.translate(key),pack.messages[key]);
+    }
+    assert.equal(view.server('A · Reconnexion'),'A · '+pack.messages['mode.storm']);
+    assert.equal(makePage(packs,storage).select.value,code);
+  }
+});
 
 test('live language changes update labels and logs, persist, and never translate external diagnostics',()=>{
   const storage=new Map(),packs=loadLanguages();

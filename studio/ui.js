@@ -171,7 +171,7 @@ function render(){
   for(const key of ['cipher','clients','rate']) $(key).value=plan[key];
   editor.palette();
   const choices=[['docker',t(noDocker||state.boxed?'target.dockerExport':'target.docker')]];
-  if(!topology.dockerProxies.includes(plan.entry)) choices.unshift(['native','Local · Node.js']);
+  if(!topology.dockerProxies.includes(plan.entry)) choices.unshift(['native',t('target.native')]);
   if(state.ssh)choices.push(['ssh',t('target.ssh',{alias:state.ssh})]);
   if(ref)choices.splice(0,choices.length,['reference',t('model.external')]);
   if(!choices.some(([key])=>key===target)) target=choices[0][0];

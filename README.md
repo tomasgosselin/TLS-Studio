@@ -2,7 +2,7 @@
 
 **English** · [Français](README.fr.md) · [Lab guide](studio/README.md) · [Read the experiment](docs/experiment.md) · [TLS and mTLS explained](docs/tls.md)
 
-Build a small HTTPS network, run it locally and measure how much a new connection costs. Compare classic TLS 1.3 with a hybrid key exchange and post-quantum signatures. Choose **English** or **Français** from the globe menu in the header. The studio starts in French and remembers your selection in this browser. You can switch during the tour or a live test.
+Build a small HTTPS network, run it locally and measure how much a new connection costs. Compare classic TLS 1.3 with a hybrid key exchange and post-quantum signatures. Choose **Français**, **Deutsch**, **English** or **Nederlands** from the globe menu in the header. The studio starts in French and remembers your selection in this browser. You can switch during the tour or a live test.
 
 **New to TLS?** After launching the studio, turn on **Guided tour** in the header. [Six short, interactive steps](studio/README.md#guided-tour) take you from a single request to a network capacity estimate. Explore measured examples without Docker or a deployment.
 

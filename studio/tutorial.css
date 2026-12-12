@@ -129,6 +129,8 @@ nav{gap:clamp(14px,1.5vw,25px)}
   .top nav{grid-column:1/-1}
 }
 @media(max-width:510px){
+  .brand{grid-column:1}
+  .tourSwitch{grid-column:2/-1}
   .top nav{display:grid;grid-template-columns:1fr 1fr}
   .localePicker i{display:none}
   .localePicker select{padding-left:8px;max-width:112px}

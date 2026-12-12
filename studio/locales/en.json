@@ -412,6 +412,7 @@
     "target.export": "Export the project. Extract it on the Docker host and run start.cmd or sh start.sh.",
     "target.first": "Docker Compose v2 · the first launch downloads the images and sets up Keycloak.",
     "target.links": "All links",
+    "target.native": "Local · Node.js",
     "target.offline": "Start the configured external console.",
     "target.online": "SSO console online · 100 clients",
     "target.required": "This machine needs Docker Compose v2.",

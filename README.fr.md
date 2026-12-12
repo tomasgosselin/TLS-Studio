@@ -4,7 +4,7 @@
 
 Dessine un petit réseau HTTPS, lance-le sur ta machine et mesure le coût d’une nouvelle connexion. Compare TLS 1.3 classique avec un échange de clés hybride et des signatures post-quantiques.
 
-Le menu avec le globe permet de choisir **Français** ou **English**. Le studio démarre en français et mémorise ton choix dans ce navigateur. Tu peux changer de langue pendant le didacticiel ou un essai.
+Le menu avec le globe permet de choisir **Français**, **Deutsch**, **English** ou **Nederlands**. Le studio démarre en français et mémorise ton choix dans ce navigateur. Tu peux changer de langue pendant le didacticiel ou un essai.
 
 **Tu découvres TLS ?** Après le lancement, active **Didacticiel** en haut de la page. [Six étapes interactives](studio/README.fr.md#parcours-guidé) te mènent d’une requête à une estimation de capacité réseau. Tu peux explorer les mesures fournies sans Docker ni déploiement.
 

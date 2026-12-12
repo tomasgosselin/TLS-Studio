@@ -4,7 +4,7 @@
 
 ## Langue
 
-Utilise le menu avec le globe pour choisir **Français** ou **English**. Le navigateur mémorise la langue pour cette adresse du studio. Le didacticiel, les graphiques, les unités et les nombres suivent ce choix. Le format des données JSON reste identique. Les lanceurs en ligne de commande et les diagnostics des outils externes gardent leur formulation d’origine. Voir [Ajouter une langue](../docs/TRANSLATING.fr.md).
+Utilise le menu avec le globe pour choisir **Français**, **Deutsch**, **English** ou **Nederlands**. Le navigateur mémorise la langue pour cette adresse du studio. Le didacticiel, les graphiques, les unités et les nombres suivent ce choix. Le format des données JSON reste identique. Les lanceurs en ligne de commande et les diagnostics des outils externes gardent leur formulation d’origine. Voir [Ajouter une langue](../docs/TRANSLATING.fr.md).
 
 ## Parcours guidé
 
