@@ -1,0 +1,104 @@
+/* A short lesson above the working view. All lab controls remain usable. */
+.tourSwitch{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink);white-space:nowrap;min-height:36px}
+.tourSwitch input{margin:0}
+.tourSwitch:has(:checked){color:var(--green)}
+@media(min-width:781px) and (max-width:1370px){.status #health{display:none}}
+.top{gap:clamp(14px,2.1vw,36px)}
+nav{gap:clamp(14px,1.5vw,25px)}
+#tutorial{margin-top:22px;border-color:color-mix(in srgb,var(--green) 38%,var(--line));box-shadow:0 6px 20px #00674c0a}
+.tourTop,.tourTop strong,#tourChapters,.tourMove,#tourControls,.groupTitle,.windowChoices{display:flex;align-items:center;gap:8px}
+.tourTop{justify-content:space-between;padding:9px 22px;background:var(--light);color:var(--green)}
+.tourTop strong{font-size:13px;font-weight:650;white-space:nowrap}
+.tourTop strong svg{width:22px;height:22px}
+#tourCount{font-weight:550;margin-left:4px;padding-left:12px;border-left:1px solid currentColor}
+#tourChapters{list-style:none;padding:0;margin:0;gap:4px}
+#tourChapters button{border:0;min-height:32px;font-size:13px;padding:4px 12px;color:var(--green);box-shadow:none;background:none}
+#tutorial #tourChapters button{background:transparent}
+#tutorial #tourChapters button:is(:hover,[aria-current]){background:var(--surface,white);box-shadow:0 1px 5px #00332912}
+#tourChapters [aria-current]:before{content:'';width:6px;height:6px;border-radius:100%;background:var(--green)}
+.tourBody{display:grid;grid-template-columns:1.04fr 1fr auto;align-items:center;gap:clamp(20px,3vw,48px);padding:19px 24px}
+#tourTitle{font-size:clamp(19px,1.55vw,23px);line-height:1.2;letter-spacing:-.55px;outline:none}
+#tourCopy{color:var(--ink);font-size:14px}
+#tourGlossary{margin-top:6px;font-size:13px}
+#tourGlossary summary{display:list-item}
+.tourExercise{border-inline-start:1px solid var(--line);padding-left:clamp(16px,2vw,32px)}
+#tourControls{flex-wrap:wrap;gap:6px}
+#tourControls button,.windowChoices button{padding:5px 11px;min-height:34px;font-size:13px;gap:6px;white-space:normal}
+#tourFeedback{margin-top:9px;font-size:13px;line-height:1.55;color:var(--muted)}
+#tourBars{margin-top:10px;display:grid;grid-template-columns:auto minmax(35px,1fr) auto;gap:4px 12px;font-size:12px;align-items:center}
+#tourBars>div{display:contents}
+#tourBars b{text-align:right;font-weight:650}
+#tourBars .track{height:10px}
+#tourBars .track div{transition:width .18s ease}
+@media(prefers-reduced-motion:reduce){#tourBars .track div{transition:none}}
+.tourMove{flex-direction:column;justify-content:center;gap:6px}
+.tourMove .primary{min-width:110px}
+.tourMove button:disabled{display:none}
+.tourTarget{outline:2px solid color-mix(in srgb,var(--green) 68%,transparent);outline-offset:3px;border-radius:16px}
+#suite.tourTarget{border-radius:8px;background:var(--light)}
+#map .tile.tourNode{border-color:var(--green);box-shadow:0 0 0 5px color-mix(in srgb,var(--green) 18%,transparent)}
+.groupTitle{padding-top:14px;margin-top:3px;border-top:1px solid var(--line);font-size:14px;font-weight:640}
+.groupTitle:first-child{padding-top:0;margin-top:0;border:0}
+.groupTitle i{color:var(--green)}
+.windowChoices{gap:6px}
+.windowChoices button{flex:1}
+.measure .track div{flex-shrink:0}
+@media(min-width:1121px) and (max-width:1260px){
+  .top{gap:15px}
+  .status{gap:9px}
+  nav{font-size:13px;gap:12px}
+  .themes button{padding-inline:7px}
+}
+@media(max-width:1120px){
+  .tourTop{flex-wrap:wrap;padding:9px 18px;gap:5px}
+  #tourChapters{order:1;width:100%;justify-content:space-between}
+  .tourBody{grid-template-columns:1fr 1fr;gap:12px 25px;padding:15px 18px}
+  .tourMove{grid-column:1/-1;flex-direction:row-reverse;justify-content:flex-start;gap:18px}
+}
+@media(max-width:780px){
+  .top{gap:4px}
+  .status{gap:6px}
+  .status #health{display:none}
+  .tourBody{grid-template-columns:1fr}
+  .tourExercise{border:0;padding:0}
+  #tourChapters{display:grid;grid-template-columns:repeat(3,1fr)}
+  #tourChapters button{width:100%;font-size:12px;padding:4px;gap:4px}
+  #tutorial{margin-top:14px}
+  #tourCopy{font-size:13px}
+  .tourTop strong,#tourPause{font-size:12px}
+  #tourCount{padding-left:6px;margin-left:0}
+  .tourSwitch{font-size:12px;gap:5px}
+  .tourMove{justify-content:space-between}
+  .tourMove .primary{margin-left:auto}
+}
+@media(max-width:580px){
+  .status{display:contents}
+  .brand{margin-right:auto;font-size:17px}
+  .themes{order:1}
+  #help{order:2}
+  .themes i{display:none}
+  .status #health{display:none}
+  #tourControls button{font-size:12px;padding:5px 8px}
+  .tourTop{padding:9px 12px}
+  .tourBody{padding:14px}
+}
+@media(max-width:460px){
+  .top{display:grid;grid-template-columns:1fr auto auto}
+  .brand{grid-column:1/3}
+  .tourSwitch{grid-column:3;grid-row:1;justify-self:end}
+  .themes{grid-row:2;grid-column:1/3;justify-self:start}
+  #help{grid-column:3;grid-row:2;justify-self:end}
+  .top nav{grid-column:1/-1}
+  #tourChapters [aria-current]:before{display:none}
+  #tourChapters button{font-size:11.5px}
+  #tourBars{column-gap:6px;font-size:11px}
+  .groupTitle{font-size:13px}
+}
+@media print{
+  #tutorial,.windowChoices{display:none}
+  .tourTarget{outline:none}
+  .sizing .card{padding:12px}
+  .sizing h2{margin-bottom:10px}
+  .sizing .params{grid-template-columns:repeat(4,1fr)}
+  .sizing .groupTitle{margin:0;padding:0;border:0}
+}

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><title>TLS Studio · API</title>
+<style>body{font:18px system-ui;max-width:34rem;margin:14vh auto;padding:24px;color:#14352c;background:#f7faf9}button{background:#145740;color:white;border:0;border-radius:8px;font:inherit;padding:.6em 1em}output{display:block;margin:1em 0}</style>
+<h1>Session du banc TLS</h1><p>Connexion mTLS établie. Le serveur a validé le certificat client.</p>
+<button>Tester l’écho</button><output aria-live="polite"></output>
+<script>
+document.querySelector('button').onclick=async()=>{
+  const output=document.querySelector('output');
+  try {
+    const r=await fetch('/api/echo',{method:'POST',body:'Bonjour depuis TLS Studio'});
+    output.textContent=r.ok?await r.text():'HTTP '+r.status;
+  } catch {output.textContent='Échec réseau';}
+};
+</script></html>

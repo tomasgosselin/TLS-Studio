@@ -1,0 +1,9 @@
+{
+  "name": "tls-studio",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Local mTLS architecture designer and benchmark",
+  "engines": { "node": ">=24" },
+  "scripts": { "start": "node .", "test": "node --test test/studio.test.js", "test:docker": "node --test check-compose.js" },
+  "dependencies": { "ws": "8.23.2" }
+}

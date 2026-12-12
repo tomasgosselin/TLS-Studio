@@ -1,0 +1,105 @@
+/* Visual workspace */
+.wrap{width:min(1552px,95%)}
+.title{margin:24px 0 20px}
+.layout{grid-template-columns:clamp(197px,16vw,238px) minmax(0,1fr) clamp(293px,23vw,336px);gap:16px}
+.layout .cardTop{min-height:61px;padding:12px 17px}
+.layout fieldset{padding:16px 18px}
+.library{display:flex;flex-direction:column}
+.library h3{margin:12px 9px 5px;font-size:10.5px;font-weight:680;letter-spacing:1px;color:#6b7b7f;text-transform:uppercase}
+#palette{padding:0 10px 6px;flex:1}
+.part{display:flex;gap:10px;justify-content:flex-start;background:none;padding:4px 8px;min-height:39px;border:1px solid transparent;width:100%;font-size:13px;font-weight:580;text-align:left}
+.part[draggable=true]{cursor:grab}
+.part[draggable=true]:active{cursor:grabbing}
+.part:hover,.part:focus-visible{border-color:var(--line);background:#f6faf9}
+.part b{color:#829391;margin-left:auto;font-size:19px;font-weight:450}
+.part b.added{font-size:14px;color:#13856f}
+.part:hover b.added{font-size:0}
+.part:hover b.added:before{content:'−';font-size:18px}
+.chip{display:inline-flex;align-items:center;justify-content:center;height:28px;width:28px;border-radius:8px;flex-shrink:0}
+.tone0{background:#e8f1ff;color:#3264c5}
+.tone1{background:#dff7ec;color:#057f67}
+.tone2{background:#f1edff;color:#6949b1}
+.tone3{background:#fff1dd;color:#a2671a}
+.tone4{background:#ffe9e6;color:#b14242}
+#template{margin:12px 12px 0;background:var(--light);border-radius:8px;min-height:35px;font-size:12px}
+@media(min-width:1121px){
+  .library h3{margin-top:10px;margin-bottom:3px}
+  .part{min-height:34px;padding-block:2px}
+  .part .chip{width:26px;height:26px}
+}
+#canvas{min-height:326px}
+#map{inset:30px 6px 45px}
+#scene,#connections{position:absolute;inset:0}
+#connections{pointer-events:none}
+#map .chip svg,#map .padlock svg{position:static;width:auto;height:auto}
+#map .chip svg{width:19px;height:19px}
+#map .padlock svg{width:13px;height:13px}
+#map .tile{position:absolute;transform:translate(-50%,-50%);border:1px solid #cddbd9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;border-radius:12px;background:white;box-shadow:0 2px 6px #2137370a,0 1px 2px #214c4808;cursor:grab;user-select:none;touch-action:none}
+.tile .chip{width:33px;height:33px;border-radius:10px}
+.tile strong{font-size:12.5px;font-weight:650;letter-spacing:-.24px;line-height:1.35}
+.tile small{font-size:10.5px;color:#61797b}
+.tile:hover,.tile:focus-within{z-index:3;border-color:var(--green)!important}
+.tile .remove{position:absolute;right:2px;top:2px;min-height:19px;width:19px;font-size:17px;font-weight:400;border:none;border-radius:50%;padding:0;color:#7a9292;background:transparent;opacity:.65}
+.tile .remove:hover{color:#ac402c;background:#ffede8;opacity:1}
+#map .moving{z-index:6;box-shadow:0 5px 14px #214c4822;border-color:var(--green);cursor:grabbing}
+#canvas.receiving{background-color:#e3f7ef;box-shadow:inset 0 0 0 2px #168c74}
+.padlock{position:absolute;z-index:2;pointer-events:auto;background:#e5f7f0;border:1px solid #c0e8db;width:23px;padding:0;min-height:23px;border-radius:100%;transform:translate(-50%,-50%);color:var(--green)}
+.padlock:hover,.padlock.on{background:var(--green);color:white;border-color:white;transform:translate(-50%,-50%) scale(1.12)}
+#map .empty{color:var(--muted);height:100%;display:flex;align-items:center;justify-content:center;gap:9px;flex-direction:column;text-align:center;padding:16px;font-size:13px}
+#map .empty svg{position:static;width:34px;height:34px;color:#70a68f}
+.empty strong{color:var(--ink);font-size:18px}
+.editActions{position:absolute;bottom:14px;right:14px;display:flex;gap:4px;align-items:center}
+.editActions button{font-size:12px;font-weight:500;min-height:31px;padding:0 9px;border-radius:7px}
+.editActions #undo{font-size:19px}
+.zoom{left:14px;bottom:14px}
+#validation{font-size:12px;color:#406961;padding:8px 18px;background:#f3faf7;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:40px}
+#validation b{color:var(--green);margin-right:5px}
+#validation.warning{color:#8f5109;background:#fff7e6}
+#validation button{font-size:12px;min-height:21px}
+#tls .line h2{font-size:15px}
+#tls .crypto{margin-top:11px;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#tls select{min-height:34px;padding-top:6px;padding-bottom:6px}
+#tls label{font-size:12px}
+#tls label select{margin-top:4px}
+#guide{font-size:12px;margin:4px 0 3px}
+.scenario .group{margin:13px 0 19px}
+.scenario .modes button{font-size:12px;min-height:46px}
+#notice{font-size:12px}
+#notice.ok{color:#06694e;background:#eaf7ef}
+.installrow{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:13px}
+.installrow .tag{min-width:80px;text-align:center}
+@media(min-width:1500px){#tls .crypto{grid-template-columns:1.32fr .95fr 1fr 1.09fr}#canvas{min-height:380px}}
+@media(max-width:1120px){
+  .layout{grid-template-columns:minmax(0,1fr) 294px}
+  .library{grid-column:1/-1;display:grid;grid-template-columns:130px 1fr 110px;align-items:center;padding:8px 10px;gap:6px}
+  .library .cardTop{border:0;padding:0}
+  .library h2{font-size:15px}
+  .library h3,.library .cardTop button{display:none}
+  #palette{display:flex;gap:2px;flex-wrap:wrap;padding:0}
+  #template{margin:0;white-space:normal;padding:5px 8px;order:1}
+  .part{width:auto;padding:2px 5px;font-size:12px;gap:5px;min-height:31px}
+  .part .chip{width:22px;height:22px}
+  .part .chip svg{width:15px;height:15px}
+}
+@media(max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .library{grid-template-columns:1fr;gap:4px}
+  .library .cardTop{min-height:32px}
+  .library .cardTop button{display:inline-flex}
+  .scenario fieldset{display:block}
+  #canvas{min-height:360px}
+}
+@media(max-width:525px){
+  #canvas{min-height:445px}
+  .layout .cardTop{padding:9px 12px;min-height:50px}
+  .layout .library .cardTop{min-height:26px;padding:0}
+  .layout .cardTop select{max-width:54%}
+  #tls .crypto{grid-template-columns:1fr}
+  .layout fieldset{padding:13px}
+  .editActions button{padding:0 6px}
+  #validation{padding:9px}
+  .tile strong{font-size:11.5px}
+  .part{font-size:11.5px}
+  .part .chip{width:19px;height:19px}
+  .chip svg{width:15px}
+}

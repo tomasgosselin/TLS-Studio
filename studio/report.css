@@ -1,0 +1,42 @@
+/* Campaign, guide and reset */
+#suite{color:var(--green);border-color:var(--green)}
+#suiteHint{margin-top:10px;text-align:right}
+#openReport{margin:0 22px 12px}
+.runStrip{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;padding:14px 22px}
+.runStrip span{color:var(--muted);background:var(--field,#f2f5f6);border-radius:7px;padding:8px 3px;text-align:center;font-size:12px}
+.runStrip .running{outline:2px solid var(--green)}
+.runStrip .passed{background:var(--light);color:var(--green)}
+.runStrip .failed{background:#ffdfd7;color:#9e2916}
+.selectReport,.reportHead,.actors{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.selectReport{padding:14px 24px;margin-bottom:16px;align-items:end}
+.selectReport label{min-width:0;flex:1}
+.reportHead>div:first-child{flex:1;min-width:min(100%,240px)}
+.reportHead label{min-width:195px}
+.chartGrid,.lesson,.lessonCards{display:grid;gap:15px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+.pair,.explain{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--field,#f8fbfb)}
+.barpair{margin-top:13px;display:grid;gap:10px;grid-template-columns:14px 1fr 90px;align-items:center;color:var(--muted);font-size:13px}
+.barpair strong{text-align:right;color:var(--ink)}
+.barpair .track{height:15px}
+.barpair .track div{transition:width .25s ease}
+#findings ul{padding-left:20px;line-height:1.75}
+#findings li+li{margin-top:8px}
+#findings b,.actors{color:var(--green)}
+#pairTable td,#pairTable th{padding:12px 14px}
+#paired .sub{margin-top:12px}
+#steps{display:grid;gap:6px;margin-top:12px}
+#steps button{justify-content:space-between;text-align:center;white-space:normal;font-size:13px}
+#steps button span{width:18px;font-size:20px;color:var(--green)}
+.lessonCards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.explain{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.explain h2{margin-top:16px}
+.explain p,.lessonCards p{line-height:1.7}
+#cleanup{color:var(--muted)}
+#content .danger{background:#993227;color:white;border-color:#993227}
+#content code{overflow-wrap:anywhere}
+#resetText{display:block;width:100%;margin:7px 0;padding:10px;border-radius:8px;color:var(--ink);border:1px solid var(--line);background:var(--field,white)}
+#content .danger:hover{background:#7d251c;color:white}
+@media(min-width:1121px) and (max-width:1370px){nav{gap:16px}.top{gap:24px}.status #health{font-size:0;gap:0}.title{flex-wrap:wrap}}
+@media(max-width:1120px){.top{height:auto;flex-wrap:wrap;gap:6px;padding-top:10px}nav{width:100%;order:3;justify-content:space-between}nav button{min-height:44px}.title{flex-wrap:wrap}.runStrip{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.chartGrid,.lesson,.lessonCards{grid-template-columns:1fr}.selectReport label{flex-basis:100%}.selectReport{padding:15px}.title .actions{gap:7px}#suiteHint{text-align:left}.runStrip{grid-template-columns:repeat(2,1fr)}nav i{display:none}}
+@media(max-width:480px){nav{display:grid;grid-template-columns:1fr 1fr;gap:1px}nav button{min-height:37px}.title .actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.title .actions button{padding:0 4px;white-space:normal}.reportHead label{width:100%}}
+@media print{.selectReport,.reportHead label,#cleanup,#suiteHint{display:none}.chartGrid{grid-template-columns:1fr 1fr}.pair,.barpair{break-inside:avoid}#pairTable table{font-size:10px}#pairTable td,#pairTable th{padding:5px 3px}#pairTable th{font-size:9px}#pairTable .scroll{overflow:visible}.chartGrid,.card{print-color-adjust:exact}#paired .card{padding:8px}.wrap{max-width:100%}}
