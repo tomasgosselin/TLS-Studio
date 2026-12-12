@@ -2,6 +2,10 @@
 
 [Accueil](../README.fr.md) · [English](README.md) · [Expérience](../docs/experiment.fr.md) · [Comprendre TLS](../docs/tls.fr.md)
 
+## Langue
+
+Utilise le menu avec le globe pour choisir **Français** ou **English**. Le navigateur mémorise la langue pour cette adresse du studio. Le didacticiel, les graphiques, les unités et les nombres suivent ce choix. Le format des données JSON reste identique. Les lanceurs en ligne de commande et les diagnostics des outils externes gardent leur formulation d’origine. Voir [Ajouter une langue](../docs/TRANSLATING.fr.md).
+
 ## Parcours guidé
 
 Active **Didacticiel** en haut de l’écran ou ajoute `#didacticiel` à l’adresse du studio pour repartir du début. Ouvre **Les mots de cette étape** pour une définition. Choisis directement un chapitre ou utilise **Suivant** et **Retour**.
@@ -59,7 +63,7 @@ Le mode SSH expérimental accepte un alias OpenSSH pour un hôte via `TLS_STUDIO
 
 ## Nettoyage
 
-1. **Remise à zéro** propose l’export JSON, la restauration du plan, l’effacement de l’historique ou le nettoyage complet du labo local. Confirme les suppressions en tapant `EFFACER`. Si un essai tourne, clique sur **Arrêter** et attends la fin du nettoyage. Le mode complet réinitialise aussi le thème et retire les projets locaux abandonnés identifiés par cette installation.
+1. **Remise à zéro** propose l’export JSON, la restauration du plan, l’effacement de l’historique ou le nettoyage complet du labo local. Confirme les suppressions en tapant `EFFACER`, quelle que soit la langue. Si un essai tourne, clique sur **Arrêter** et attends la fin du nettoyage. Le mode complet réinitialise aussi le thème et retire les projets locaux abandonnés identifiés par cette installation.
 2. Pour retirer les fichiers du moteur, lance `reset-wsl.cmd` sous Windows, `sh reset-wsl.sh` dans WSL ou `node studio/reset-cli.js` en mode natif. Utilise la même distribution, le même port et les mêmes variables que le lanceur. Ajoute `--dry-run` à la commande shell ou Node pour simuler. Le terminal ferme le studio correspondant, efface son historique et retire son cache privé ou ses dépendances locales. Le dossier source permet de le réinstaller. Pour le studio conteneurisé, exécute `docker compose down --volumes` à la racine du dépôt.
 3. Appuie sur Entrée pour **conserver Docker**. Tape `IMAGES` uniquement pour retirer les références aux images du labo sans conteneur associé. D’autres projets pourront devoir les télécharger à nouveau. Aucun nettoyage global.
 4. La désinstallation facultative prend en charge une Debian dédiée avec Docker CE rootless. Le terminal demande `DOCKER`, puis `DESINSTALLER` après vérifications, et enfin la confirmation du gestionnaire de paquets. Ces paquets sont communs à toute la distribution. Une installation partagée, Docker Desktop ou la présence de conteneurs, de réseaux personnalisés, de volumes ou d’images exige une vérification manuelle. Les répertoires de données Docker, les sources APT, les autres utilisateurs, les exports et les serveurs distants restent hors périmètre.

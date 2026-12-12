@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TLS Studio · Atelier réseau</title>
+  <title>TLS Studio</title>
   <link rel="icon" href="data:,">
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css">
@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/theme.css">
   <link rel="stylesheet" href="/report.css">
   <link rel="stylesheet" href="/tutorial.css">
+  <script defer src="/i18n.js"></script>
   <script defer src="/topology.js"></script>
   <script defer src="/campaign.js"></script>
   <script defer src="/editor.js"></script>
@@ -20,33 +21,34 @@
   <script defer src="/report.js"></script>
   <script defer src="/learn.js"></script>
 </head>
-<body>
+<body hidden>
 <header><div class="wrap top">
   <div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#133b39"/><path d="M10 15 20 9 30 15V26L20 32 10 26Z M10 15 20 21 30 15 M20 21V32" stroke="#90eed1" stroke-width="2.1" stroke-linejoin="round"/><circle cx="20" cy="21" r="3" fill="white"/></svg>TLS Studio</div>
-  <nav><button data-tab="lab"><i data-icon="blocks"></i>Atelier</button><button data-tab="compare"><i data-icon="bars"></i>Comparateur</button><button data-tab="capacity"><i data-icon="gauge"></i>Capacité réseau</button><button data-tab="learn"><i data-icon="book"></i>Comprendre TLS</button></nav>
+  <nav><button data-tab="lab"><i data-icon="blocks"></i>{{nav.lab}}</button><button data-tab="compare"><i data-icon="bars"></i>{{nav.compare}}</button><button data-tab="capacity"><i data-icon="gauge"></i>{{nav.capacity}}</button><button data-tab="learn"><i data-icon="book"></i>{{nav.learn}}</button></nav>
   <div class="status">
-    <span id="health">Connexion…</span>
-    <label class="tourSwitch">Didacticiel<input id="tutorialSwitch" type="checkbox" role="switch" aria-controls="tutorial" autocomplete="off" disabled></label>
-    <div class="themes" role="group" aria-label="Thème">
-      <button data-theme-choice="light" aria-label="Thème clair"><i data-icon="sun"></i>Clair</button>
-      <button data-theme-choice="dark" aria-label="Thème sombre"><i data-icon="moon"></i>Sombre</button>
+    <span id="health">{{status.connecting}}</span>
+    <label class="tourSwitch">{{tour.switch}}<input id="tutorialSwitch" type="checkbox" role="switch" aria-controls="tutorial" autocomplete="off" disabled></label>
+    <label class="localePicker"><i data-icon="globe"></i><select id="language" aria-label="{{app.language}}" title="{{app.language}}"></select></label>
+    <div class="themes" role="group" aria-label="{{theme.label}}">
+      <button data-theme-choice="light" aria-label="{{theme.lightLabel}}"><i data-icon="sun"></i>{{theme.light}}</button>
+      <button data-theme-choice="dark" aria-label="{{theme.darkLabel}}"><i data-icon="moon"></i>{{theme.dark}}</button>
     </div>
-    <button id="help" class="plain" aria-label="Guide du studio"><i data-icon="help"></i></button>
+    <button id="help" class="plain" aria-label="{{lab.help}}"><i data-icon="help"></i></button>
   </div>
 </div></header>
 <main class="wrap">
   <div id="toast" role="alert" hidden></div>
-  <aside id="tutorial" class="card" aria-label="Parcours pédagogique" hidden>
+  <aside id="tutorial" class="card" aria-label="{{tour.aria}}" hidden>
     <div class="tourTop">
-      <strong><i data-icon="cap"></i>Parcours guidé <span id="tourCount"></span></strong>
-      <ol id="tourChapters" aria-label="Étapes du didacticiel"></ol>
-      <button id="tourPause" class="text">Mettre en pause</button>
+      <strong><i data-icon="cap"></i>{{tour.label}} <span id="tourCount"></span></strong>
+      <ol id="tourChapters" aria-label="{{tour.chapterList}}"></ol>
+      <button id="tourPause" class="text">{{tour.pause}}</button>
     </div>
     <div class="tourBody">
       <div>
         <h2 tabindex="-1" id="tourTitle"></h2>
         <p id="tourCopy"></p>
-        <details id="tourGlossary"><summary>Les mots de cette étape</summary><p></p></details>
+        <details id="tourGlossary"><summary>{{tour.words}}</summary><p></p></details>
       </div>
       <div class="tourExercise">
         <div id="tourControls"></div>
@@ -54,83 +56,83 @@
         <div role="status" id="tourFeedback"></div>
       </div>
       <div class="tourMove">
-        <button id="tourNext" class="primary">Suivant →</button>
-        <button id="tourPrev" class="text">← Retour</button>
+        <button id="tourNext" class="primary">{{tour.next}}</button>
+        <button id="tourPrev" class="text">{{back}}</button>
       </div>
     </div>
   </aside>
   <section id="lab">
-    <div class="title"><div><h1>Atelier réseau</h1><p>Glisse les composants sur le plan. Les liaisons se créent automatiquement.</p></div>
+    <div class="title"><div><h1>{{lab.title}}</h1><p>{{lab.subtitle}}</p></div>
       <div class="actions">
-        <button id="import"><i data-icon="upload"></i>Importer</button><input id="file" type="file" accept=".json" hidden>
-        <button id="export"><i data-icon="download"></i>Exporter</button>
-        <button id="suite"><i data-icon="bars"></i>4 scénarios A/B</button>
-        <button id="start" class="primary"><i data-icon="play"></i>Déployer et tester</button>
+        <button id="import"><i data-icon="upload"></i>{{lab.import}}</button><input id="file" type="file" accept=".json" hidden>
+        <button id="export"><i data-icon="download"></i>{{lab.export}}</button>
+        <button id="suite"><i data-icon="bars"></i>{{lab.suite}}</button>
+        <button id="start" class="primary"><i data-icon="play"></i>{{lab.start}}</button>
       </div>
     </div>
     <div class="layout">
       <aside class="card library">
-        <div class="cardTop"><h2><i data-icon="blocks"></i>Catalogue</h2><button class="plain" id="catalogHelp" aria-label="Utiliser le catalogue"><i data-icon="help"></i></button></div>
-        <button id="template" class="text">Charger le banc SSO →</button>
+        <div class="cardTop"><h2><i data-icon="blocks"></i>{{lab.catalog}}</h2><button class="plain" id="catalogHelp" aria-label="{{editor.usage}}"><i data-icon="help"></i></button></div>
+        <button id="template" class="text">{{lab.template}}</button>
         <div id="palette"></div>
       </aside>
       <article class="card diagram">
-        <div class="cardTop"><h2><i data-icon="network"></i>Topologie</h2>
-          <select id="entry" aria-label="Modèle de départ">
-            <option value="local">Découverte · poste local</option>
-            <option value="direct">API directe</option>
+        <div class="cardTop"><h2><i data-icon="network"></i>{{lab.diagram}}</h2>
+          <select id="entry" aria-label="{{editor.preset}}">
+            <option value="local">{{model.local}}</option>
+            <option value="direct">{{model.direct}}</option>
             <option value="caddy">Caddy + API</option>
             <option value="gateway">Caddy + Kong</option>
-            <option value="complete">Banc SSO · Docker</option>
+            <option value="complete">{{model.sso}}</option>
             <option value="nginx">SSO · NGINX + Valkey</option>
             <option value="haproxy">HAProxy + Kong</option>
-            <option value="empty">Partir de zéro</option>
-            <option value="reference" hidden>Console externe</option>
-            <option value="custom" disabled>Mon architecture</option>
+            <option value="empty">{{model.empty}}</option>
+            <option value="reference" hidden>{{model.external}}</option>
+            <option value="custom" disabled>{{model.custom}}</option>
           </select>
         </div>
         <div id="canvas">
-          <div class="mapLegend"><span class="dot"></span>mTLS 1.3<span class="dash"></span>Interne</div>
+          <div class="mapLegend"><span class="dot"></span>mTLS 1.3<span class="dash"></span>{{editor.internal}}</div>
           <div id="map"></div>
-          <div class="zoom"><button id="out" aria-label="Dézoomer">−</button><button id="fit" title="Recentrer">100 %</button><button id="in" aria-label="Zoomer">+</button></div>
+          <div class="zoom"><button id="out" aria-label="{{editor.out}}">−</button><button id="fit" title="{{editor.fit}}">100 %</button><button id="in" aria-label="{{editor.in}}">+</button></div>
           <div class="editActions">
-            <button id="undo" aria-label="Annuler la dernière modification" title="Annuler">↶</button>
-            <button id="arrange" title="Restaurer la disposition automatique">Aligner</button>
-            <button id="clear" title="Commencer sur une toile vide">Vider</button>
+            <button id="undo" aria-label="{{editor.undoLabel}}" title="{{editor.undo}}">↶</button>
+            <button id="arrange" title="{{editor.auto}}">{{editor.align}}</button>
+            <button id="clear" title="{{editor.clearLabel}}">{{editor.clear}}</button>
           </div>
         </div>
         <div id="validation" aria-live="polite"></div>
         <fieldset id="tls">
-          <div class="line"><h2><i data-icon="lock"></i>Profil mTLS</h2><select id="link" aria-label="Liaison à configurer"></select></div>
+          <div class="line"><h2><i data-icon="lock"></i>{{lab.profile}}</h2><select id="link" aria-label="{{editor.link}}"></select></div>
           <div class="fields crypto">
-            <label>Échange de clés<select id="group"><option value="0">X25519</option><option value="1">X25519 + ML-KEM-768</option></select></label>
-            <label>Signature<select id="sign"><option value="0">ECDSA P-256</option><option value="2">ML-DSA-65</option></select></label>
-            <label>Chaîne de confiance<select id="depth"><option value="0">Courte</option><option value="4">+ 1 intermédiaire</option></select></label>
-            <label>Chiffrement global<select id="cipher"><option value="AES">AES-128-GCM</option><option value="CHACHA">ChaCha20-Poly1305</option></select></label>
+            <label>{{lab.exchange}}<select id="group"><option value="0">X25519</option><option value="1">X25519 + ML-KEM-768</option></select></label>
+            <label>{{lab.signature}}<select id="sign"><option value="0">ECDSA P-256</option><option value="2">ML-DSA-65</option></select></label>
+            <label>{{lab.chain}}<select id="depth"><option value="0">{{chain.short}}</option><option value="4">{{chain.extra}}</option></select></label>
+            <label>{{lab.cipher}}<select id="cipher"><option value="AES">AES-128-GCM</option><option value="CHACHA">ChaCha20-Poly1305</option></select></label>
           </div>
         </fieldset>
       </article>
       <article class="card scenario">
-        <div class="cardTop"><h2><i data-icon="sliders"></i>Scénario</h2><button id="reset" title="Réinitialiser le plan" aria-label="Réinitialiser le plan" class="plain"><i data-icon="reload"></i></button></div>
+        <div class="cardTop"><h2><i data-icon="sliders"></i>{{lab.scenario}}</h2><button id="reset" title="{{editor.reset}}" aria-label="{{editor.reset}}" class="plain"><i data-icon="reload"></i></button></div>
         <fieldset>
-          <label>Déploiement<select id="target"></select></label>
+          <label>{{lab.deploy}}<select id="target"></select></label>
           <div id="notice" hidden></div>
-          <button class="text" id="guide">Vérifier mon installation →</button>
-          <div class="group"><h3>Trafic</h3>
+          <button class="text" id="guide">{{lab.check}}</button>
+          <div class="group"><h3>{{traffic}}</h3>
             <div class="modes">
-              <button data-mode="fresh"><i data-icon="repeat"></i>REST pur</button>
-              <button data-mode="keep"><i data-icon="link"></i>Keep-alive</button>
-              <button data-mode="ws"><i data-icon="pulse"></i>WebSocket</button>
-              <button data-mode="storm"><i data-icon="bolt"></i>Reconnexion</button>
+              <button data-mode="fresh"><i data-icon="repeat"></i>{{mode.fresh}}</button>
+              <button data-mode="keep"><i data-icon="link"></i>{{mode.keep}}</button>
+              <button data-mode="ws"><i data-icon="pulse"></i>{{mode.ws}}</button>
+              <button data-mode="storm"><i data-icon="bolt"></i>{{mode.storm}}</button>
             </div>
           </div>
           <div class="fields params">
-            <label>Clients<input id="clients" type="number" min="1" max="100"></label>
-            <label>Appels / s<input id="rate" type="number" min="1" max="200"></label>
-            <label>Durée<select id="seconds"></select></label>
-            <label>Charge utile<select id="bytes"></select></label>
+            <label>{{clients}}<input id="clients" type="number" min="1" max="100"></label>
+            <label>{{lab.rate}}<input id="rate" type="number" min="1" max="200"></label>
+            <label>{{lab.duration}}<select id="seconds"></select></label>
+            <label>{{lab.payload}}<select id="bytes"></select></label>
           </div>
-          <div class="checkline"><span><strong>Comparaison A/B</strong><small>Rejouer d’abord en classique</small></span><input type="checkbox" role="switch" aria-label="Comparaison A/B" id="ab"></div>
+          <div class="checkline"><span><strong>{{lab.ab}}</strong><small>{{lab.control}}</small></span><input type="checkbox" role="switch" aria-label="{{lab.ab}}" id="ab"></div>
         </fieldset>
       </article>
     </div>
@@ -139,14 +141,14 @@
     <article id="history" class="card results"></article>
   </section>
   <section id="compare" hidden>
-    <div class="title"><div><h1>Comparateur</h1><p id="subtitle"></p></div><div class="actions"><button id="printReport">Imprimer / PDF</button><button id="raw"><i data-icon="download"></i>Mesures JSON</button></div></div>
-    <div class="card selectReport"><label>Source des mesures<select id="reports"></select></label><button id="replay">Charger le plan</button></div>
+    <div class="title"><div><h1>{{nav.compare}}</h1><p id="subtitle"></p></div><div class="actions"><button id="printReport">{{report.print}}</button><button id="raw"><i data-icon="download"></i>{{report.json}}</button></div></div>
+    <div class="card selectReport"><label>{{report.source}}<select id="reports"></select></label><button id="replay">{{report.replay}}</button></div>
     <div id="paired" hidden>
       <article class="card padded">
-        <div class="reportHead"><div><h2 id="reportTitle"></h2><p id="reportPlan"></p></div><label>Indicateur<select id="metric">
-          <option value="load">Trafic API</option><option value="total">Session complète</option>
-          <option value="auth">Connexion SSO</option><option value="setup">Préparation</option>
-          <option value="p95">Latence p95</option><option value="handshakes">Négociations en charge</option>
+        <div class="reportHead"><div><h2 id="reportTitle"></h2><p id="reportPlan"></p></div><label>{{report.metric}}<select id="metric">
+          <option value="load">{{metric.load}}</option><option value="total">{{metric.total}}</option>
+          <option value="auth">{{metric.auth}}</option><option value="setup">{{metric.setup}}</option>
+          <option value="p95">{{metric.latency}}</option><option value="handshakes">{{metric.handshakes}}</option>
         </select></label></div>
         <div id="pairChart"></div>
       </article>
@@ -156,67 +158,67 @@
     <div id="example">
     <div class="card padded">
       <div class="fields filter">
-        <label>Trafic<select id="cmode"></select></label>
-        <label>Phase<select id="phase"><option value="load">Appels API</option><option value="auth">Connexion SSO</option><option value="setup">Préparation</option><option value="total">Session complète</option></select></label>
-        <label>Chaîne<select id="cdepth"><option value="0">Courte</option><option value="4">Avec intermédiaire</option></select></label>
-        <label>Chiffrement<select id="ccipher"><option value="AES">AES-128-GCM</option><option value="CHACHA">ChaCha20-Poly1305</option></select></label>
+        <label>{{traffic}}<select id="cmode"></select></label>
+        <label>{{report.phase}}<select id="phase"><option value="load">{{report.calls}}</option><option value="auth">{{metric.auth}}</option><option value="setup">{{metric.setup}}</option><option value="total">{{metric.total}}</option></select></label>
+        <label>{{report.chain}}<select id="cdepth"><option value="0">{{chain.short}}</option><option value="4">{{chain.intermediate}}</option></select></label>
+        <label>{{report.cipher}}<select id="ccipher"><option value="AES">AES-128-GCM</option><option value="CHACHA">ChaCha20-Poly1305</option></select></label>
       </div>
       <div id="bars"></div>
     </div>
     <div id="breakdown" class="card results"></div>
-    <article class="card results padded"><h2>Pourquoi les résultats changent</h2><div id="demoAdvice"></div></article>
+    <article class="card results padded"><h2>{{report.why}}</h2><div id="demoAdvice"></div></article>
     </div>
   </section>
   <section id="capacity" hidden>
-    <div class="title"><div><h1>Capacité réseau</h1><p>Projette le surcoût des nouvelles connexions sur un lien physique.</p></div><button id="print"><i data-icon="download"></i>Imprimer / PDF</button></div>
+    <div class="title"><div><h1>{{nav.capacity}}</h1><p>{{capacity.subtitle}}</p></div><button id="print"><i data-icon="download"></i>{{report.print}}</button></div>
     <div class="sizing">
       <article class="card padded">
-        <h2><i data-icon="sliders"></i>Hypothèses</h2>
+        <h2><i data-icon="sliders"></i>{{capacity.assumptions}}</h2>
         <div class="fields params" id="assumptions">
-          <div class="full groupTitle"><i data-icon="client"></i>Appareils externes · certificat client</div>
-          <label>Appareils<input type="number" id="groupA" min="0" max="1000000" value="60"></label>
-          <label>Ouvertures / appareil<input type="number" id="perA" min="0" max="10000" value="1"></label>
-          <div class="full groupTitle"><i data-icon="api"></i>Applications et services</div>
-          <label>Clients logiciels<input type="number" id="groupB" min="0" max="1000000" value="20"></label>
-          <label>Ouvertures / client<input type="number" id="perB" min="0" max="10000" value="2"></label>
-          <div class="full groupTitle"><i data-icon="gauge"></i>Lien à dimensionner</div>
-          <label>Fenêtre (s)<input type="number" id="window" min="1" max="86400" value="60"></label>
-          <label>Débit du lien (Mbit/s)<input type="number" id="uplink" min="1" max="1000000" value="1000"></label>
-          <div class="full windowChoices" role="group" aria-label="Durée de la vague de connexions">
+          <div class="full groupTitle"><i data-icon="client"></i>{{capacity.devices}}</div>
+          <label>{{capacity.deviceCount}}<input type="number" id="groupA" min="0" max="1000000" value="60"></label>
+          <label>{{capacity.perDevice}}<input type="number" id="perA" min="0" max="10000" value="1"></label>
+          <div class="full groupTitle"><i data-icon="api"></i>{{capacity.software}}</div>
+          <label>{{capacity.clientCount}}<input type="number" id="groupB" min="0" max="1000000" value="20"></label>
+          <label>{{capacity.perClient}}<input type="number" id="perB" min="0" max="10000" value="2"></label>
+          <div class="full groupTitle"><i data-icon="gauge"></i>{{capacity.link}}</div>
+          <label>{{capacity.window}}<input type="number" id="window" min="1" max="86400" value="60"></label>
+          <label>{{capacity.bandwidth}}<input type="number" id="uplink" min="1" max="1000000" value="1000"></label>
+          <div class="full windowChoices" role="group" aria-label="{{capacity.wave}}">
             <button data-window="1">1 s</button><button data-window="10">10 s</button><button data-window="60">1 min</button><button data-window="300">5 min</button>
           </div>
-          <label>Déjà utilisé ↑ (%)<input type="number" id="usedTx" min="0" max="100" value="0"></label>
-          <label>Déjà utilisé ↓ (%)<input type="number" id="usedRx" min="0" max="100" value="0"></label>
-          <label class="full">Profil cible<select id="capProfile"></select></label>
+          <label>{{capacity.out}}<input type="number" id="usedTx" min="0" max="100" value="0"></label>
+          <label>{{capacity.in}}<input type="number" id="usedRx" min="0" max="100" value="0"></label>
+          <label class="full">{{capacity.profile}}<select id="capProfile"></select></label>
         </div>
       </article>
       <article id="projection" class="card padded"></article>
     </div>
   </section>
   <section id="learn" hidden>
-    <div class="title"><div><h1>Comprendre TLS</h1><p>Que se passe-t-il entre le premier clic et la première réponse ?</p></div>
-      <button id="guideCompare" class="primary">Explorer les mesures →</button></div>
+    <div class="title"><div><h1>{{nav.learn}}</h1><p>{{learn.subtitle}}</p></div>
+      <button id="guideCompare" class="primary">{{learn.explore}}</button></div>
     <article class="card padded">
-      <div class="reportHead"><div><h2>Une connexion TLS 1.3, étape par étape</h2><p>Exemple avec certificats et négociation complète, sans reprise de session.</p></div>
-        <div class="actions"><button id="oneWay">TLS serveur</button><button id="twoWay">mTLS</button></div>
+      <div class="reportHead"><div><h2>{{learn.title}}</h2><p>{{learn.full}}</p></div>
+        <div class="actions"><button id="oneWay">{{learn.serverOnly}}</button><button id="twoWay">mTLS</button></div>
       </div>
-      <div class="lesson"><div><div class="actors"><strong>Client</strong><strong>Serveur</strong></div><div id="steps"></div></div>
-        <div class="explain"><div id="lessonDetail" aria-live="polite"></div><div class="actions"><button id="stepPrev">← Retour</button><button id="stepNext">Suite →</button></div></div>
+      <div class="lesson"><div><div class="actors"><strong>{{learn.client}}</strong><strong>{{learn.server}}</strong></div><div id="steps"></div></div>
+        <div class="explain"><div id="lessonDetail" aria-live="polite"></div><div class="actions"><button id="stepPrev">{{back}}</button><button id="stepNext">{{learn.next}}</button></div></div>
       </div>
     </article>
     <div class="lessonCards results">
-      <article class="card padded"><h2>À qui est cette clé ?</h2><p>Un certificat associe une identité à une clé publique. Le client vérifie le nom du serveur, les dates, les usages autorisés et les signatures qui remontent à une autorité de confiance. Ajouter une autorité intermédiaire allonge la chaîne transmise.</p></article>
-      <article class="card padded"><h2>Qui tient la clé privée ?</h2><p>Avec CertificateVerify, chaque participant qui présente un certificat signe une preuve liée à cette connexion. La clé privée reste chez lui. En mTLS, le serveur vérifie aussi le certificat du client. L’application décide ensuite des droits du client.</p></article>
-      <article class="card padded"><h2>Comment protéger les messages ?</h2><p>L’échange de clés produit un secret partagé. Les deux côtés en dérivent des clés symétriques pour chiffrer et authentifier les données, par exemple avec AES-GCM. Chaque nouvelle négociation complète demande des échanges supplémentaires.</p></article>
+      <article class="card padded"><h2>{{learn.owner}}</h2><p>{{learn.ownerText}}</p></article>
+      <article class="card padded"><h2>{{learn.private}}</h2><p>{{learn.privateText}}</p></article>
+      <article class="card padded"><h2>{{learn.messages}}</h2><p>{{learn.messagesText}}</p></article>
     </div>
-    <article class="card padded results"><h2>Que change le post-quantique ?</h2>
-      <p><b>X25519 + ML-KEM-768</b> combine deux mécanismes pour établir le secret. <b>ML-DSA-65</b> sert à signer. Leurs clés, signatures et messages de négociation occupent davantage d’octets. Le studio permet de varier ces deux choix séparément, à chiffrement symétrique constant.</p>
-      <p><b>Le mot de passe et le cookie</b> interviennent dans les échanges HTTP après l’ouverture du canal sécurisé. Le mTLS identifie un détenteur de clé. Le SSO gère la connexion de l’utilisateur. Un proxy qui termine TLS ouvre un autre canal vers le service suivant.</p>
+    <article class="card padded results"><h2>{{learn.pq}}</h2>
+      <p><b>X25519 + ML-KEM-768</b> {{learn.hybrid}} <b>ML-DSA-65</b> {{learn.sign}}</p>
+      <p><b>{{learn.password}}</b> {{learn.cookie}}</p>
       <div class="info" id="lessonMetric"></div>
-      <p>Pour approfondir · <a href="https://www.rfc-editor.org/rfc/rfc8446#section-2" target="_blank" rel="noopener noreferrer">TLS 1.3</a> · <a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener noreferrer">ML-KEM</a> · <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">ML-DSA</a></p>
+      <p>{{learn.more}} <a href="https://www.rfc-editor.org/rfc/rfc8446#section-2" target="_blank" rel="noopener noreferrer">TLS 1.3</a> · <a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener noreferrer">ML-KEM</a> · <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">ML-DSA</a></p>
     </article>
   </section>
 </main>
-<footer class="wrap"><button class="text" id="cleanup">Remise à zéro</button> <span>TLS Studio v0.5 · Mini-lab visuel</span></footer>
-<dialog id="modal"><div class="line"><h2 id="modalTitle"></h2><button aria-label="Fermer" class="plain" id="dismiss">✕</button></div><div id="content"></div></dialog>
+<footer class="wrap"><button class="text" id="cleanup">{{reset.title}}</button> <span>{{app.footer}}</span></footer>
+<dialog id="modal"><div class="line"><h2 id="modalTitle"></h2><button aria-label="{{close}}" class="plain" id="dismiss">✕</button></div><div id="content"></div></dialog>
 </body></html>

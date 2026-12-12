@@ -4,34 +4,46 @@
 const tutorial=(()=>{
   const chapters=[
     {
-      name:'Trajet',tab:'lab',focus:'.diagram',title:'Où va une requête ?',
-      copy:'Le studio mesure le coût d’une connexion sécurisée. Ici, une application envoie un message et le service le lui renvoie. Sélectionne un élément du trajet pour découvrir son rôle.',
-      glossary:'Le client envoie la demande. Une API est la porte d’entrée du service pour les logiciels. Un proxy reçoit la demande et la transmet au service suivant.'
+      tab:'lab',focus:'.diagram',
+      get name(){return t('tour.path.name');},
+      get title(){return t('tour.path.title');},
+      get copy(){return t('tour.path.copy');},
+      get glossary(){return t('tour.path.glossary');}
     },
     {
-      name:'Identité',tab:'learn',focus:'.lesson',title:'Qui doit prouver son identité ?',
-      copy:'Avant le premier message, les deux côtés préparent une connexion chiffrée. Passe de TLS à mTLS et repère la demande de certificat qui apparaît dans le schéma.',
-      glossary:'TLS protège les échanges. Un certificat relie une identité à une clé publique. Une signature prouve que le participant possède la clé privée correspondante. Le « m » de mTLS signifie mutuel.'
+      tab:'learn',focus:'.lesson',
+      get name(){return t('tour.identity.name');},
+      get title(){return t('tour.identity.title');},
+      get copy(){return t('tour.identity.copy');},
+      get glossary(){return t('tour.identity.glossary');}
     },
     {
-      name:'Connexions',tab:'compare',focus:'#example > .card',title:'Faut-il tout recommencer à chaque appel ?',
-      copy:'Choisis comment envoyer les messages. Observe combien de fois il faut ouvrir un canal sécurisé. Ces mesures viennent de l’exemple intégré, sur une API directe.',
-      glossary:'Dans cet exemple, REST pur rouvre une connexion à chaque appel. Keep-alive la réutilise. WebSocket garde un canal ouvert dans les deux sens. La reconnexion simule la réouverture de tous les canaux en même temps.'
+      tab:'compare',focus:'#example > .card',
+      get name(){return t('tour.connections.name');},
+      get title(){return t('tour.connections.title');},
+      get copy(){return t('tour.connections.copy');},
+      get glossary(){return t('tour.connections.glossary');}
     },
     {
-      name:'Mesures',tab:'compare',focus:'#example > .card',title:'Où sont passés les octets supplémentaires ?',
-      copy:'En keep-alive, les deux profils envoient le même volume pendant les appels. Pourtant, les certificats post-quantiques sont plus gros. Où se cache la différence ?',
-      glossary:'Les méthodes post-quantiques visent à résister aux attaques de futurs ordinateurs quantiques. Le profil « Hybride + ML-DSA » change deux choses, la façon de créer le secret commun et les signatures qui prouvent les identités. Le chiffrement des messages reste le même.'
+      tab:'compare',focus:'#example > .card',
+      get name(){return t('tour.measure.name');},
+      get title(){return t('tour.measure.title');},
+      get copy(){return t('tour.measure.copy');},
+      get glossary(){return t('tour.measure.glossary');}
     },
     {
-      name:'Réseau',tab:'capacity',focus:'#projection',title:'Une minute ou une seconde ?',
-      copy:'Imagine que tous les clients reviennent après une coupure. Raccourcis la fenêtre sans changer leur nombre. Observe le débit supplémentaire que le lien devrait absorber.',
-      glossary:'Les octets mesurent un volume. Le débit indique combien de bits passent chaque seconde. Un octet vaut huit bits. On étudie séparément chaque sens du lien et on ajoute le trafic déjà présent.'
+      tab:'capacity',focus:'#projection',
+      get name(){return t('tour.network.name');},
+      get title(){return t('tour.network.title');},
+      get copy(){return t('tour.network.copy');},
+      get glossary(){return t('tour.network.glossary');}
     },
     {
-      name:'Ton essai',tab:'lab',focus:'#suite',title:'À toi de mesurer',
-      copy:'Le bouton « 4 scénarios A/B » rejoue les quatre trafics avec deux profils. Dans le rapport, compare « Trafic API » et « Session complète » pour retrouver le coût de l’ouverture.',
-      glossary:'A utilise l’échange de clés et la signature classiques. B reprend les réglages de ton plan, ou le profil hybride avec ML-DSA si tous les liens sont classiques. Seuls les essais comparables et réussis permettent de conclure.'
+      tab:'lab',focus:'#suite',
+      get name(){return t('tour.run.name');},
+      get title(){return t('tour.run.title');},
+      get copy(){return t('tour.run.copy');},
+      get glossary(){return t('tour.run.glossary');}
     }
   ];
   const storageKey='tls-studio-tutorial-v1';
@@ -64,7 +76,7 @@ const tutorial=(()=>{
     const max=Math.max(0,...items.map(([,n])=>n));
     $('tourBars').hidden=false;
     $('tourBars').innerHTML=items.map(([name,value],i)=>
-      '<div><span>'+name+'</span><div class="track"><div class="'+(i?'':'base')+'" style="width:'+
+      '<div><span>'+escapeHTML(name)+'</span><div class="track"><div class="'+(i?'':'base')+'" style="width:'+
       (max?100*value/max:0)+'%"></div></div><b>'+format(value)+'</b></div>').join('');
   }
   function showNode(){
@@ -74,11 +86,11 @@ const tutorial=(()=>{
   }
   function updateLab(){
     if(at(5)){
-      if(state.busy)return feedback('Une mesure est en cours. Tu peux suivre son journal dans l’atelier.');
-      if(!editor.ready())return feedback('Termine ton plan avec « Compléter » ou choisis le modèle « Découverte » pour un essai local.');
-      if($('suite').disabled)return feedback('Vérifie ton installation ou choisis « Découverte » avec le déploiement local pour essayer sans Docker.');
-      const scope={native:'Sur ce poste',docker:'Avec Docker',ssh:'Sur le serveur SSH',reference:'Sur la console externe'};
-      feedback((scope[target]||'Sur la cible choisie')+' · '+fmt(plan.clients)+' clients, '+fmt(plan.rate*plan.seconds)+' appels par scénario, sauf la vague de '+fmt(plan.clients)+' reconnexions. Seul un clic dans l’atelier lance le test.');
+      if(state.busy)return feedback(t('tour.busy'));
+      if(!editor.ready())return feedback(t('tour.incomplete'));
+      if($('suite').disabled)return feedback(t('tour.portable'));
+      const scope={native:t('tour.native'),docker:t('tour.docker'),ssh:t('tour.ssh'),reference:t('tour.external')};
+      feedback(t('tour.plan',{target:scope[target]||t('tour.target'),clients:fmt(plan.clients),calls:fmt(plan.rate*plan.seconds)}));
       return;
     }
     if(!at(0))return;
@@ -89,64 +101,64 @@ const tutorial=(()=>{
     if(issues.length||plan.entry==='reference'){
       selectedNode=null;
       showNode();
-      controls([['learn','Découvrir TLS','book']],()=>go(1));
-      return feedback(issues.length?'Plan incomplet. Utilise « Compléter » dans l’atelier ou poursuis avec l’exemple intégré.':'La console externe gère le trajet. Tu peux poursuivre avec l’exemple intégré.');
+      controls([['learn',t('tour.discover'),'book']],()=>go(1));
+      return feedback(issues.length?t('tour.missing'):t('tour.outside'));
     }
     const select=id=>{
       selectedNode=id;
       mark(id);
       showNode();
       const roles={
-        client:'Le studio simule les clients. Il compte les octets envoyés et reçus sur le premier lien sécurisé.',
-        api:'L’API répond au client. Les octets de chaque lien interne restent hors du compteur du premier lien.',
-        oauth:'Ce proxy retrouve la session de l’utilisateur avec son cookie et transmet son jeton.',
-        kong:plan.sso?'La passerelle vérifie le jeton avant de transmettre la demande à l’API.':'La passerelle dirige la demande vers l’API.'
+        client:t('tour.client'),
+        api:t('tour.api'),
+        oauth:t('tour.oauth'),
+        kong:plan.sso?t('tour.verify'):t('tour.gateway')
       };
-      feedback(roles[id]||'Le proxy reçoit la requête chiffrée et ouvre une liaison sécurisée distincte vers le service suivant.');
+      feedback(roles[id]||t('tour.proxy'));
     };
     controls(route.map(id=>[id,topology.catalog[id][0],topology.catalog[id][2]]),select);
-    select(route[0]);
+    select(route.includes(selectedNode)?selectedNode:route[0]);
   }
   function updateLesson(mutual){
     if(!at(1))return;
     mark(mutual?'two':'one');
-    feedback(mutual?'Le serveur demande aussi une preuve au client. Cette preuve peut identifier un appareil ou une application.':'Dans cet exemple, seul le serveur présente un certificat. Le client vérifie à qui il parle.');
+    feedback(mutual?t('tour.both'):t('tour.server'));
   }
   function updateExample(rows){
     if(!at(2)&&!at(3))return;
     const a=rows[0],b=rows[3];
-    if(!a||!b)return feedback('Choisis un exemple complet pour comparer les deux profils.');
+    if(!a||!b)return feedback(t('tour.choose'));
     const metric=$('phase').value;
-    bars([['Classique',campaign.bytes(a,metric)],['Hybride + ML-DSA',campaign.bytes(b,metric)]],size);
+    bars([[t('profile.classic'),campaign.bytes(a,metric)],[t('profile.both'),campaign.bytes(b,metric)]],size);
     const phase=$('phase').selectedOptions[0].text;
     if(at(2)){
       mark(a.plan.mode);
-      feedback(phase+' · '+fmt(a.ok)+' échanges. '+(a.handshakes===0?'Les canaux sont déjà ouverts pendant les appels.':
-        fmt(a.handshakes)+' ouvertures pendant les appels.'+(a.plan.mode==='storm'?' Une seule vague, un échange par client.':'')));
+      const note=a.handshakes===0?t('tour.opened'):t('tour.opens',{count:fmt(a.handshakes)})+(a.plan.mode==='storm'?' '+t('tour.burst'):'');
+      feedback(t('tour.volume',{phase,calls:fmt(a.ok),note}));
       return;
     }
     mark(a.plan.mode==='keep'&&metric===answer?answer:null);
     if(a.plan.mode!=='keep'||answer!==metric){
-      feedback(phase+' · Choisis une réponse pour isoler la phase correspondante en keep-alive.');
+      feedback(t('tour.pick',{phase}));
     }else if(metric==='setup'){
-      feedback('Exact ! Pendant la préparation, les deux côtés échangent leurs certificats. Dans cet exemple, ouvrir les '+fmt(a.plan.clients)+' connexions ajoute '+size(campaign.bytes(b,metric)-campaign.bytes(a,metric))+' en hybride avec ML-DSA.');
+      feedback(t('tour.correct',{count:fmt(a.plan.clients),extra:size(campaign.bytes(b,metric)-campaign.bytes(a,metric))}));
     }else if(metric==='load'){
-      feedback('Les appels seuls occupent le même volume dans cet exemple. Essaie l’ouverture.');
+      feedback(t('tour.trySetup'));
     }
   }
   function updateCapacity(data){
     if(!at(4))return;
     mark($('window').value);
     $('tourBars').hidden=true;
-    if(!data)return feedback('Vérifie les champs du calculateur ci-dessous.');
+    if(!data)return feedback(t('tour.checkFields'));
     const {sessions,tx,rx,seconds}=data;
-    if(!sessions)return feedback('Aucune ouverture prévue. Ajoute des clients et des ouvertures dans les hypothèses.');
+    if(!sessions)return feedback(t('tour.none'));
     const peak=Math.max(tx.mbps,rx.mbps);
     const burst=peak*seconds;
-    bars([['Sur 60 s',burst/60],['Sur 1 s',burst]],n=>'+'+fmt(n,4)+' Mbit/s');
-    feedback(fmt(sessions)+' ouvertures en '+fmt(seconds)+' s · +'+fmt(peak,4)+' Mbit/s dans le sens le plus affecté. À volume égal, le débit requis sur 1 s est 60 fois celui requis sur 60 s.');
+    bars([[t('tour.overMinute'),burst/60],[t('tour.overSecond'),burst]],n=>'+'+fmt(n,4)+' Mbit/s');
+    feedback(t('tour.load',{count:fmt(sessions),seconds:fmt(seconds),rate:fmt(peak,4)}));
   }
-  function prepare(){
+  function prepare(refresh=false){
     switch(step){
       case 0:
         routeKey=null;
@@ -154,33 +166,36 @@ const tutorial=(()=>{
         break;
       case 1:{
         const prior=lesson.snapshot();
-        restore=()=>lesson.show(prior);
+        if(!refresh)restore=()=>lesson.show(prior);
         const change=choice=>lesson.show({mutual:choice==='two',current:2});
-        controls([['one','TLS serveur','lock'],['two','mTLS','lock']],change);
-        change('one');
+        controls([['one',t('learn.serverOnly'),'lock'],['two','mTLS','lock']],change);
+        if(refresh)updateLesson(prior.mutual);
+        else change('one');
         break;
       }
       case 2:
       case 3:{
-        const source=$('reports').value;
-        const prior=['cmode','phase','ccipher','cdepth'].map(id=>[id,$(id).value]);
-        restore=()=>{
-          for(const [id,value] of prior)$(id).value=value;
-          compare();
-          if($('reports').value==='example')reportView.refresh(source);
-        };
-        reportView.refresh('example');
-        $('ccipher').value='AES';
-        $('cdepth').value='0';
-        $('phase').value='load';
-        $('cmode').value=step===2?'fresh':'keep';
-        answer=null;
+        if(!refresh){
+          const source=$('reports').value;
+          const prior=['cmode','phase','ccipher','cdepth'].map(id=>[id,$(id).value]);
+          restore=()=>{
+            for(const [id,value] of prior)$(id).value=value;
+            compare();
+            if($('reports').value==='example')reportView.refresh(source);
+          };
+          reportView.refresh('example');
+          $('ccipher').value='AES';
+          $('cdepth').value='0';
+          $('phase').value='load';
+          $('cmode').value=step===2?'fresh':'keep';
+          answer=null;
+        }
         if(step===2)controls(Object.entries(modes),id=>{
           $('cmode').value=id;
           $('phase').value='load';
           compare();
         });
-        else controls([['load','Dans les appels'],['setup','À l’ouverture']],id=>{
+        else controls([['load',t('tour.calls')],['setup',t('tour.opening')]],id=>{
           answer=id;
           $('cmode').value='keep';
           $('phase').value=id;
@@ -191,8 +206,8 @@ const tutorial=(()=>{
       }
       case 4:{
         const previous=$('window').value;
-        restore=()=>{$('window').value=previous;capacity();};
-        controls([['60','Sur une minute'],['1','En une seconde','bolt']],id=>{
+        if(!refresh)restore=()=>{$('window').value=previous;capacity();};
+        controls([['60',t('tour.minute')],['1',t('tour.second'),'bolt']],id=>{
           $('window').value=id;
           capacity();
         });
@@ -200,7 +215,7 @@ const tutorial=(()=>{
         break;
       }
       case 5:
-        controls([['install','Vérifier mon installation','sliders'],['again','Revoir le parcours','reload']],id=>{
+        controls([['install',t('setup.title'),'sliders'],['again',t('tour.restart'),'reload']],id=>{
           if(id==='again')go(0);
           else $('guide').click();
         });
@@ -227,9 +242,7 @@ const tutorial=(()=>{
     step=0;
     try{sessionStorage.removeItem(storageKey);}catch{}
   }
-  function go(index){
-    leave();
-    step=index;
+  function drawChapter(){
     const chapter=here();
     $('tutorialSwitch').checked=true;
     $('tutorial').hidden=false;
@@ -237,14 +250,26 @@ const tutorial=(()=>{
     $('tourCount').textContent=(step+1)+' / '+chapters.length;
     $('tourTitle').textContent=chapter.title;
     $('tourCopy').textContent=chapter.copy;
-    $('tourGlossary').open=false;
     $('tourGlossary').querySelector('p').textContent=chapter.glossary;
     $('tourPrev').disabled=!step;
-    $('tourNext').textContent=step===chapters.length-1?'Terminer ✓':'Suivant →';
+    $('tourNext').textContent=step===chapters.length-1?t('tour.finish'):t('tour.next');
     all('#tourChapters button').forEach((b,n)=>{
+      b.textContent=chapters[n].name;
       if(n===step)b.setAttribute('aria-current','step');
       else b.removeAttribute('aria-current');
     });
+  }
+  function refreshLanguage(){
+    if(!active)return;
+    drawChapter();
+    prepare(true);
+  }
+  function go(index){
+    leave();
+    step=index;
+    const chapter=here();
+    $('tourGlossary').open=false;
+    drawChapter();
     tab(chapter.tab);
     active=true;
     prepare();
@@ -280,7 +305,7 @@ const tutorial=(()=>{
       if(e.key==='Escape'&&active&&!$('modal').open)$('tourPause').click();
     });
     const hash=location.hash.slice(1);
-    if(hash==='didacticiel')return start();
+    if(['didacticiel','tour'].includes(hash))return start();
     let saved;
     try{saved=JSON.parse(sessionStorage.getItem(storageKey));}catch{}
     if(Number.isInteger(saved?.step)&&chapters[saved.step]){
@@ -289,7 +314,7 @@ const tutorial=(()=>{
     }
     tab(['learn','compare','capacity'].includes(hash)?hash:'lab');
   }
-  return {init,start,pause,reset,updateLab,showNode,updateLesson,updateExample,updateCapacity,
+  return {init,start,pause,reset,refreshLanguage,updateLab,showNode,updateLesson,updateExample,updateCapacity,
     beforeTab(name){if(active&&name!==here().tab)pause();},
     leaveExample(){if(at(2)||at(3))pause();}};
 })();

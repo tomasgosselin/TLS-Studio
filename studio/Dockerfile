@@ -4,6 +4,7 @@ RUN apk add --no-cache openssl tar && mkdir /data && chown node:node /data
 COPY studio/package*.json ./
 RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 COPY studio/example.json studio/*.js studio/*.html studio/*.css ./
+COPY studio/locales/*.json ./locales/
 COPY tlsbench/wire.cjs tlsbench/session.cjs /app/tlsbench/
 USER node
 CMD ["node", "index.js"]

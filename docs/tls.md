@@ -9,7 +9,7 @@ HTTPS carries HTTP over a protected connection. A full, certificate-based TLS 1.
 3. **Client identity with mTLS.** The server also asks for a certificate. The client presents its chain and signs its own proof. Private keys stay with their owners. Each side checks a Finished message that authenticates the handshake transcript.
 4. **Application traffic.** Symmetric encryption protects requests and responses with separate traffic keys. The certificate chain need not travel with every message. The application still decides what an authenticated peer may do.
 
-A client certificate and an end-user sign-in serve different purposes. An application may require both. A proxy terminating TLS starts an independent connection to its next hop. Each connection has its own cost. For the precise message order open **Comprendre TLS** or read [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446#section-2).
+A client certificate and an end-user sign-in serve different purposes. An application may require both. A proxy terminating TLS starts an independent connection to its next hop. Each connection has its own cost. For the precise message order open **Learn TLS** or read [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446#section-2).
 
 ## What changes in a hybrid test?
 

@@ -6,7 +6,7 @@ Imagine a small app that sends the same 256-byte reading 90 times. Does switchin
 
 ## Reproduce the experiment
 
-From `studio/`, run `npm ci --ignore-scripts` followed by `node example.js` with Node.js 24 and OpenSSL 3.5+. This replaces `example.json` only after all 64 trials pass. Restart the studio. Under **Comparateur**, select the public sample. The generator and echo API run on one machine. No proxy, login, database or external host is involved.
+From `studio/`, run `npm ci --ignore-scripts` followed by `node example.js` with Node.js 24 and OpenSSL 3.5+. This replaces `example.json` only after all 64 trials pass. Restart the studio. Under **Compare**, select the public sample. The generator and echo API run on one machine. No proxy, login, database or external host is involved.
 
 There are 12 clients, 30 requests per second in total for 3 seconds, and a 256-byte binary payload. Reconnection instead sends one echo on each of 12 simultaneous new connections. The matrix covers two symmetric ciphers, two chain depths, two signature choices, two key exchanges and four traffic patterns. The recorded run verified 4,512 echoes.
 

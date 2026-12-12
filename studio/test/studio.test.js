@@ -221,7 +221,10 @@ test('local HTTP controller refuses foreign origins, serializes jobs and stops',
   assert.equal(typeof (await check.json()).daemon,'boolean');
   const page=await (await fetch(origin)).text();
   assert.match(page,/id="tutorialSwitch"[^>]+role="switch"/);
-  assert.match(page,/Appareils externes · certificat client/);
+  assert.match(page,/id="language" aria-label="{{app.language}}"/);
+  const packs=await (await fetch(origin+'/api/languages')).json();
+  assert.equal(packs.fr.messages['capacity.devices'],'Appareils externes · certificat client');
+  assert.equal(packs.en.messages['capacity.devices'],'External devices · client certificates');
   for(const [,asset] of page.matchAll(/(?:src|href)="(\/[^"]+\.(?:js|css))"/g)){
     const res=await fetch(origin+asset);
     assert.equal(res.status,200,asset);

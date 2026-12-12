@@ -11,6 +11,7 @@ const {download}=require('./project');
 const {measure}=require('./bench');
 const reference=require('./reference');
 const archive=reference.archive();
+const languages=require('./locales').loadLanguages();
 const historyPath=path.join(process.env.STUDIO_IN_CONTAINER==='1'?'/data':process.env.STUDIO_DATA||__dirname,'.runs.json');
 
 function plans(input,compare,all=false) {
@@ -79,6 +80,7 @@ function studio(store=historyPath) {
     } finally {state.busy=false;}
   }
   const staticFiles={'/':['index.html','text/html'],'/ui.js':['ui.js','text/javascript'],
+    '/i18n.js':['i18n.js','text/javascript'],
     '/campaign.js':['campaign.js','text/javascript'],'/report.js':['report.js','text/javascript'],
     '/report.css':['report.css','text/css'],'/learn.js':['learn.js','text/javascript'],
     '/tutorial.css':['tutorial.css','text/css'],'/tutorial.js':['tutorial.js','text/javascript'],
@@ -99,6 +101,7 @@ function studio(store=historyPath) {
           const [name,mime]=staticFiles[req.url];
           return send(200,fs.readFileSync(path.join(__dirname,name)),mime);
         }
+        if(req.url==='/api/languages') return send(200,languages);
         if(req.url==='/api/data') return send(200,archive);
         if(req.url==='/api/state') return send(200,state);
         if(req.url==='/api/reference') {

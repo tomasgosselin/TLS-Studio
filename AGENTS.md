@@ -5,6 +5,7 @@ This repository is a local, disposable lab. Use synthetic identities and test da
 ## Start here
 
 * Read README.md and studio/README.md. Keep the French counterparts in sync. Use relative language links so forks work. See docs/TRANSLATING.md.
+* Add each UI message to the JSON files in `studio/locales/`. Use `{{message.key}}` in the static page, `t(key, values)` for plain text and `h(key, values)` in HTML. Keep protocol values, control IDs and confirmation words stable. From `studio/`, run `npm run check:languages` and test a live language switch in the tour, the report and the editor. Adding a translation needs one JSON file and a studio restart.
 * Use Node.js 24 with ML-DSA support, OpenSSL 3.5+ and npm. From studio/ run `npm ci --ignore-scripts` and `npm test`. Run `npm run test:docker` when testing container changes with a local Docker engine. Those tests pull images and start real temporary services.
 * The topology and plan modules are shared by the editor and server. Validate on the server. Keep imports, the PKI, exports and the WSL and Docker launchers aligned when adding components or files.
 * The four-scenario comparison is a series of eight bounded trials. Keep the same topology, chain depths, symmetric cipher, payload and load settings within each pair. A is the classical control. B is the selected configuration. Only compare successful matched pairs from the same batch. Reconnection is a single burst.

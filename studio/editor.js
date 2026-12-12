@@ -1,7 +1,13 @@
 'use strict';
 const editor=(()=>{
-  const {catalog,presets,nodes,inspect,proxies,stores}=topology;
-  const groups=[['Trafic et proxys',['client',...proxies]],['Accès et sessions',['oauth','keycloak','kong',...stores]],['Application et données',['front','api','sqlite']]];
+  const {presets,nodes,inspect,proxies,stores}=topology;
+  // This view inserts component labels into markup. Keep the underlying catalog plain.
+  let catalog;
+  function refreshLanguage(){
+    catalog=Object.fromEntries(Object.entries(topology.catalog).map(([id,[label,role,glyph,tone]])=>
+      [id,[escapeHTML(label),escapeHTML(role),glyph,tone]]));
+  }
+  const groups=[['editor.traffic',['client',...proxies]],['editor.access',['oauth','keycloak','kong',...stores]],['editor.data',['front','api','sqlite']]];
   let ids=[],undo=[],model='local',drag=null;
   const ref=()=>plan.entry==='reference';
   const analysis=()=>inspect(ids);
@@ -75,10 +81,10 @@ const editor=(()=>{
     return '<span class="chip tone'+c[3]+'">'+icon(c[2],n)+'</span>';
   }
   function palette(){
-    $('palette').innerHTML=groups.map(([group,list])=>'<h3>'+group+'</h3>'+list.map(id=>{
+    $('palette').innerHTML=groups.map(([group,list])=>'<h3>'+h(group)+'</h3>'+list.map(id=>{
       const added=ids.includes(id);
       return '<button class="part" draggable="'+(!added&&!ref()&&!state.busy)+'" data-part="'+id+'" title="'+catalog[id][1]+
-        '" aria-label="'+(added?'Retirer ':'Ajouter ')+catalog[id][0]+'" '+(ref()||state.busy?'disabled':'')+'>'+chip(id)+
+        '" aria-label="'+h(added?'editor.remove':'editor.add',{name:topology.catalog[id][0]})+'" '+(ref()||state.busy?'disabled':'')+'>'+chip(id)+
         '<span>'+catalog[id][0]+'</span><b class="'+(added?'added':'')+'">'+(added?'✓':'+')+'</b></button>';
     }).join('')).join('');
     for(const b of all('[data-part]')){
@@ -96,22 +102,25 @@ const editor=(()=>{
     $('clear').disabled=state.busy||!ids.length;
     $('arrange').disabled=state.busy||ref()||!ids.length;
     $('template').disabled=state.busy;
-    const issues=analysis().issues;
+    const {missing,conflict}=analysis();
+    const issues=[];
+    if(missing.length)issues.push(h('editor.missing',{items:missing.map(k=>topology.catalog[k][0]).join(', ')}));
+    if(conflict)issues.push(h('editor.conflict'));
     const info=$('validation');
     info.className=issues.length?'warning':'';
-    info.innerHTML=ref()?'Banc existant · sélectionne un autre modèle pour modifier le plan.':
-      issues.length?'<span>'+issues.join(' ')+'</span><button id="complete" class="text">Compléter</button>':
-      '<span><b>✓</b> Plan compatible · '+ids.length+' composants</span><button id="route" class="text">Voir le trajet →</button>';
+    info.innerHTML=ref()?h('editor.external'):
+      issues.length?'<span>'+issues.join(' ')+'</span><button id="complete" class="text">'+h('editor.complete')+'</button>':
+      '<span><b>✓</b> '+h('editor.ready',{count:ids.length})+'</span><button id="route" class="text">'+h('editor.route')+'</button>';
     if($('complete'))$('complete').onclick=complete;
     if($('route'))$('route').onclick=describe;
   }
   function describe(){
     const {route,edges}=analysis();
-    modal('Trajet des requêtes','<p><b>'+route.map(k=>catalog[k][0]).join(' → ')+'</b></p>'+
-      (plan.sso?'<p>La première visite passe par '+catalog[plan.entry][0]+' et OAuth2 Proxy. Le navigateur suit la redirection vers Keycloak et soumet le formulaire. OAuth2 Proxy échange le code avec PKCE et conserve les jetons dans '+catalog[plan.sessionStore??'redis'][0]+' via un socket Unix privé. Le navigateur présente ensuite son cookie.</p>':'')+
-      (plan.gateway?'<p>'+ (plan.sso?'Kong vérifie la signature RS256, l’émetteur et l’expiration du jeton avant de joindre l’API.':'Kong assure le routage sans authentification OIDC. Ajoute OAuth2 Proxy pour la vérification des jetons.')+'</p>':'')+
-      '<p><b>Profils des liaisons</b></p>'+edges.filter(e=>e[2]).map(([a,b,k])=>'<p>'+catalog[a][0]+' → '+catalog[b][0]+'<br><b>'+names[topology.link(plan,k)&3]+'</b></p>').join('')+
-      '<p>Les compteurs de charge mesurent les octets TLS sur la première liaison. Le front et SQLite sont hébergés dans l’API.</p>');
+    modal(t('editor.requests'),'<p><b>'+route.map(k=>catalog[k][0]).join(' → ')+'</b></p>'+
+      (plan.sso?'<p>'+h('editor.login',{proxy:topology.catalog[plan.entry][0],store:topology.catalog[plan.sessionStore??'redis'][0]})+'</p>':'')+
+      (plan.gateway?'<p>'+h(plan.sso?'editor.verify':'editor.gateway')+'</p>':'')+
+      '<p><b>'+h('editor.profiles')+'</b></p>'+edges.filter(e=>e[2]).map(([a,b,k])=>'<p>'+catalog[a][0]+' → '+catalog[b][0]+'<br><b>'+escapeHTML(names[topology.link(plan,k)&3])+'</b></p>').join('')+
+      '<p>'+h('editor.scope')+'</p>');
   }
 
   // Positions are normalized so a plan can be reopened in a differently sized browser.
@@ -156,7 +165,7 @@ const editor=(()=>{
       if(state.busy&&key)paths+='<circle r="4" fill="#08795d"><animateMotion dur="1.25s" repeatCount="indefinite" path="'+path+'"/></circle>';
       if(!key)continue;
       const label=catalog[a][0]+' → '+catalog[b][0];
-      links+='<button class="padlock '+(link===key?'on':'')+'" style="left:'+mx+'px;top:'+my+'px" data-edge="'+key+'" title="'+label+' · '+names[topology.link(plan,key)&3]+'" aria-label="Configurer '+label+'">'+icon('lock',13)+'</button>';
+      links+='<button class="padlock '+(link===key?'on':'')+'" style="left:'+mx+'px;top:'+my+'px" data-edge="'+key+'" title="'+label+' · '+escapeHTML(names[topology.link(plan,key)&3])+'" aria-label="'+h('editor.configure',{name:topology.catalog[a][0]+' → '+topology.catalog[b][0]})+'">'+icon('lock',13)+'</button>';
     }
     $('connections').innerHTML='<svg width="100%" height="100%">'+paths+'</svg>'+links;
     for(const b of all('[data-edge]'))b.onclick=()=>{
@@ -178,9 +187,9 @@ const editor=(()=>{
         const [x,y]=g.slots[id],c=catalog[id];
         return '<div class="tile" data-node="'+id+'" tabindex="0" role="group" aria-label="'+c[0]+
           '" style="width:'+g.bw+'px;height:'+g.bh+'px;left:'+x+'px;top:'+y+'px">'+chip(id,19)+
-          '<strong>'+c[0]+'</strong>'+(g.bw>120&&g.bh>70?'<small>'+(id==='client'?plan.clients+' virtuels':c[1])+'</small>':'')+
-          (ref()||state.busy?'':'<button class="remove" aria-label="Enlever '+c[0]+'">×</button>')+'</div>';
-      }).join('')+(!ids.length?'<div class="empty">'+icon('blocks',34)+'<strong>Ton mini-lab commence ici</strong><span>Dépose un bloc ou clique sur + dans le catalogue.</span></div>':'')+'</div>';
+          '<strong>'+c[0]+'</strong>'+(g.bw>120&&g.bh>70?'<small>'+(id==='client'?h('editor.virtual',{count:fmt(plan.clients)}):c[1])+'</small>':'')+
+          (ref()||state.busy?'':'<button class="remove" aria-label="'+h('editor.remove',{name:topology.catalog[id][0]})+'">×</button>')+'</div>';
+      }).join('')+(!ids.length?'<div class="empty">'+icon('blocks',34)+'<strong>'+h('editor.empty')+'</strong><span>'+h('editor.drop')+'</span></div>':'')+'</div>';
     wires(g);
     $('fit').textContent=fmt(zoom*100)+' %';
     if(ref()||state.busy)return;
@@ -234,5 +243,5 @@ const editor=(()=>{
       if(!ids.includes(id))toggle(id,coordinates(e));
     };
   }
-  return {clearUndo(){undo=[];},draw,bind,ready,analysis,load,palette,remember};
+  return {refreshLanguage,clearUndo(){undo=[];},draw,bind,ready,analysis,load,palette,remember};
 })();

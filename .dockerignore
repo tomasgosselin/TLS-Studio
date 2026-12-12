@@ -9,3 +9,5 @@
 !tlsbench/wire.cjs
 !tlsbench/session.cjs
 !studio/example.json
+!studio/locales/
+!studio/locales/*.json
